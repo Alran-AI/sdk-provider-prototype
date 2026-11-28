@@ -1,0 +1,56 @@
+{
+  "name": "@ottili/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "First-party Vercel AI SDK provider for Alran AI Platform and Ottili AI Platform.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@12.23.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.types.json --noEmit",
+    "pretest": "pnpm build",
+    "test": "node --test test/*.test.mjs",
+    "verify": "pnpm check && pnpm test",
+    "pack:check": "pnpm pack --dry-run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.96"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "ai": "7.0.183",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
