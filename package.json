@@ -1,7 +1,7 @@
 {
-  "name": "@ottili/ai-sdk-provider",
+  "name": "@alran/sdk",
   "version": "0.1.0",
-  "description": "First-party Vercel AI SDK provider for Alran AI Platform and Ottili AI Platform.",
+  "description": "Official AI SDK provider for Alran AI Platform and Ottili AI Platform.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -23,8 +23,28 @@
   "engines": {
     "node": ">=22"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alran-AI/sdk.git"
+  },
+  "homepage": "https://github.com/Alran-AI/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Alran-AI/sdk/issues"
+  },
+  "keywords": [
+    "alran",
+    "ottili",
+    "werk",
+    "ai",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "openai-compatible",
+    "provider",
+    "llm"
+  ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -14,20 +14,20 @@ The provider uses Vercel's official `@ai-sdk/openai-compatible` implementation f
 ## Install
 
 ```bash
-pnpm add ai zod @ottili/ai-sdk-provider
+pnpm add ai zod @alran/sdk
 ```
 
 Or with npm:
 
 ```bash
-npm install ai zod @ottili/ai-sdk-provider
+npm install ai zod @alran/sdk
 ```
 
 ## Quick start
 
 ```ts
 import { generateText } from 'ai';
-import { createOttili } from '@ottili/ai-sdk-provider';
+import { createOttili } from '@alran/sdk';
 
 const ottili = createOttili({
   apiKey: process.env.OTTILI_API_KEY!,
@@ -49,7 +49,7 @@ Use `createAlran` when you want the provider-options namespace to be `alran` ins
 
 ```ts
 import { generateText } from 'ai';
-import { createAlran } from '@ottili/ai-sdk-provider';
+import { createAlran } from '@alran/sdk';
 
 const alran = createAlran({
   apiKey: process.env.ALRAN_API_KEY!,
@@ -186,3 +186,27 @@ The test suite uses a mocked fetch implementation and does not send requests to 
 ## License
 
 MIT
+
+## Publishing
+
+Releases are published from version tags through the GitHub Actions workflow
+`.github/workflows/publish.yml`. The tag must match the package version, for
+example `v0.1.0` for package version `0.1.0`. The workflow runs the full
+verification suite before publishing `@alran/sdk` to the public npm registry.
+
+Publishing uses npm Trusted Publishing (GitHub Actions OIDC), not a stored
+write token. Before the first automated release, the package must first exist
+on npm and a package maintainer must configure the trusted publisher in the
+npm package settings with:
+
+- Provider: GitHub Actions
+- Organization: `Alran-AI`
+- Repository: `sdk`
+- Workflow filename: `publish.yml`
+
+The initial package creation requires an npm account with publish access. Do
+not create a placeholder version just to establish the OIDC relationship; the
+first real release should be published intentionally. After the package exists
+and the trusted publisher is configured, pushing a matching `v*` tag runs the
+verified OIDC release workflow. The public GitHub repository is required for
+npm provenance attestations.
