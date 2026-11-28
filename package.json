@@ -1,0 +1,76 @@
+{
+  "name": "@alran/sdk",
+  "version": "0.1.0",
+  "description": "Official AI SDK provider for Alran AI Platform and Ottili AI Platform.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@12.23.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alran-AI/sdk.git"
+  },
+  "homepage": "https://github.com/Alran-AI/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Alran-AI/sdk/issues"
+  },
+  "keywords": [
+    "alran",
+    "ottili",
+    "werk",
+    "ai",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "openai-compatible",
+    "provider",
+    "llm"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.types.json --noEmit",
+    "pretest": "pnpm build",
+    "test": "node --test test/*.test.mjs",
+    "verify": "pnpm check && pnpm test",
+    "pack:check": "pnpm pack --dry-run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.96"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "ai": "7.0.183",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
